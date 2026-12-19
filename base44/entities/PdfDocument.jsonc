@@ -1,0 +1,82 @@
+{
+  "name": "PdfDocument",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Document name shown in the library"
+    },
+    "file_uri": {
+      "type": "string",
+      "description": "Private storage URI of the current PDF file"
+    },
+    "file_size": {
+      "type": "number",
+      "description": "Size of the current file in bytes"
+    },
+    "page_count": {
+      "type": "number",
+      "description": "Number of pages in the current file"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "edited",
+        "signed"
+      ],
+      "enumColors": [
+        "gray",
+        "purple",
+        "green"
+      ],
+      "default": "draft",
+      "description": "Latest state of the document"
+    }
+  },
+  "required": [
+    "title",
+    "file_uri"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

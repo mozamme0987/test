@@ -1,0 +1,82 @@
+{
+  "name": "PdfActivity",
+  "type": "object",
+  "properties": {
+    "document_id": {
+      "type": "string",
+      "description": "Id of the document this activity belongs to"
+    },
+    "document_title": {
+      "type": "string",
+      "description": "Document name at the time of the activity"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "uploaded",
+        "viewed",
+        "edited",
+        "signed",
+        "downloaded",
+        "deleted"
+      ],
+      "enumColors": [
+        "purple",
+        "gray",
+        "yellow",
+        "green",
+        "blue",
+        "red"
+      ],
+      "description": "What happened to the document"
+    },
+    "detail": {
+      "type": "string",
+      "description": "Optional extra context, e.g. size and page count"
+    }
+  },
+  "required": [
+    "action"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
